@@ -1,0 +1,37 @@
+﻿using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Service.ServiceDto
+{
+    public class CardPaymentResponse : BasePaymentResponse
+    {
+        [JsonProperty("data")] public CardPaymentResponseDataModel Data { get; set; }
+
+        public class CardPaymentResponseDataModel : BasePaymentDataResponse
+        {
+            [JsonProperty("payment_data")] public CardPaymentData PaymentData { get; set; }
+
+            public class CardPaymentData
+            {
+                [JsonProperty("redirectTo")] public string RedirectTo { get; set; }
+            }
+        }
+    }
+}
+/*
+  {
+  "status": true,
+  "message": "Success",
+  "data": {
+    "invoice_id": 1234,
+    "amount": 250,
+    "payment_data": {
+      "redirectTo": "https://fawaterak.com/pay/xyz"
+    }
+  }
+}
+ */
